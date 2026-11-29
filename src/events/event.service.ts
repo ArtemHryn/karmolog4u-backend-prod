@@ -26,13 +26,14 @@ export class EventsServices {
     const events = await this.eventModel
       .find(
         {
-          dateStart: { $gte: effectiveFrom },
-          dateEnd: { $lte: toDate },
+          dateStart: { $lte: toDate },
+          dateEnd: { $gte: effectiveFrom },
           status: 'PUBLISHED',
         },
         { dateStart: 1, name: 1, cover: 1 },
       )
       .sort({ dateStart: 1 });
+
     return events;
   }
 }
