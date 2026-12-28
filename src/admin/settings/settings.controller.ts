@@ -4,7 +4,7 @@ import { Role } from 'src/role/role.enum';
 import { Roles } from 'src/role/roles.decorator';
 import { UpdateSettingsDto } from './dto/update-settings.dto';
 import { SettingsService } from './settings.service';
-import { ResendEmailDto } from './dto/resend-email.dto';
+import { ResendEmailDto } from '../payments/dto/resend-email.dto';
 import { AdminPaymentServices } from '../payments/payments.service';
 
 @ApiBearerAuth()
