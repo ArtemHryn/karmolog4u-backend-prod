@@ -9,6 +9,7 @@ import { CoursePurchaseModule } from './coursePurchase/coursePurchase.module';
 import { ProductPurchaseModule } from './productPurchase/productPurchase.module';
 import { EventsModule } from './events/events.module';
 import { AdminPaymentModule } from './payments/payments.module';
+import { SettingsModule } from './settings/settings.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { AdminPaymentModule } from './payments/payments.module';
     ProductPurchaseModule,
     EventsModule,
     AdminPaymentModule,
+    SettingsModule,
   ],
   controllers: [],
   providers: [],

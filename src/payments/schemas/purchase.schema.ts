@@ -75,6 +75,12 @@ export class Purchase {
   @Prop()
   processed: boolean; // idempotency
 
+  @Prop({ type: Date, default: null })
+  productEmailSentAt: Date | null;
+
+  @Prop({ type: Date, default: null })
+  productEmailSendingUntil: Date | null;
+
   @Prop({ type: Object })
   rawResponse: any;
 

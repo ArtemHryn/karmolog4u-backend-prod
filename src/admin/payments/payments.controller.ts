@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Patch } from '@nestjs/common';
+import { Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AdminPaymentServices } from './payments.service';
 import { Roles } from 'src/role/roles.decorator';
@@ -17,5 +17,11 @@ export class AdminPaymentsController {
   @Patch('decline/:id')
   async declinePayment(@Param('id') id: string) {
     return this.adminPaymentService.declinePayment(id);
+  }
+
+  @Roles(Role.Admin)
+  @Post('resend-product-email/:paymentID')
+  async resendProductEmail(@Param('paymentID') paymentID: string) {
+    return this.adminPaymentService.resendProductEmail(paymentID);
   }
 }

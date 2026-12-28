@@ -823,12 +823,16 @@ export class PaymentsService {
 
         return;
       }
+      const videoUrl = `https://youtube.com/watch?v=${product.video.video}${
+        product.video.playlist ? `&list=${product.video.playlist}` : ''
+      }`;
+
       await this.mailService.sendEmail(
         purchase.clientEmail,
         purchase.productName,
         'purchaseProductNoEmail',
         {
-          videoUrl: `https://youtube.com/watch?v=${product.video}`,
+          videoUrl,
         },
       );
 
